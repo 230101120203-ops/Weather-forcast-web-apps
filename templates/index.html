@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather Forecast — CloudDev</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>Weather Forecast</h1>
+      <div id="last-updated" class="muted"></div>
+    </header>
+
+    <div class="search-container">
+      <input type="text" id="search-input" class="search-input" placeholder="Search for a city..." />
+      <button id="search-button" class="search-button">Search</button>
+    </div>
+
+    <section class="card" id="weather-card" aria-live="polite">
+      <div id="loading" class="center">Detecting location & fetching weather…</div>
+
+      <div id="content" class="hidden">
+        <div class="row">
+          <div class="left">
+            <div id="location" class="location"></div>
+            <div id="current-date" class="current-date"></div>
+            <div class="temp-group">
+              <div id="temp" class="temp"></div>
+              <div id="desc" class="desc"></div>
+            </div>
+            <div class="meta">
+              <span id="feels">Feels like: —</span>
+              <span id="humidity">Humidity: —</span>
+            </div>
+          </div>
+
+          <div class="right">
+            <img id="icon" alt="weather icon" width="120" height="120" />
+          </div>
+        </div>
+
+        <div class="more">
+          <div>Wind: <span id="wind">—</span></div>
+          <div>Pressure: <span id="pressure">—</span></div>
+          <div>Precipitation: <span id="precipitation">—</span></div>
+        </div>
+
+        <div class="controls">
+          <label>
+            Units:
+            <select id="units">
+              <option value="metric">Metric (°C)</option>
+              <option value="imperial">Imperial (°F)</option>
+            </select>
+          </label>
+
+          <button id="saveBtn">Save Location</button>
+          <button id="refreshBtn">Refresh now</button>
+          <button id="showForecastBtn">5-Day Forecast</button>
+        </div>
+      </div>
+
+      <div id="error" class="hidden error"></div>
+    </section>
+
+    <!-- Forecast Section -->
+    <section class="card forecast-card hidden" id="forecast-card">
+      <div class="forecast-header">
+        <h2>5-Day Weather Forecast</h2>
+        <button id="closeForecastBtn" class="close-btn">×</button>
+      </div>
+      <div id="forecast-content" class="forecast-content">
+        <!-- Forecast items will be inserted here -->
+      </div>
+    </section>
+
+    <section class="card saved-locations" id="saved-locations">
+      <h2>Saved Locations</h2>
+      <div id="saved-locations-list" class="saved-locations-list">
+        <!-- Saved locations will appear here -->
+      </div>
+    </section>
+
+    <footer class="muted small">
+      Note: Geolocation requires HTTPS (or localhost). Weather data via OpenWeather API.
+    </footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
